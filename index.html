@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Campus — Room Availability Checker</title>
+<style>
+  :root { --ok:#0a7d3b; --bad:#b3261e; --warn:#8a5a00; --bd:#d0d5dd; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1d2433; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.3rem; }
+  .card { background: #fff; border: 1px solid var(--bd); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input[type=datetime-local], input[type=number] { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid var(--bd); border-radius: 6px; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  button { margin-top: 16px; padding: 12px 16px; width: 100%; font-size: 1rem; border: 0; border-radius: 6px; background: #1f4fd8; color: #fff; cursor: pointer; }
+  #result { padding: 12px; border-radius: 6px; margin-top: 16px; font-weight: 600; display: none; }
+  #result.ok { display:block; background:#e6f4ea; color:var(--ok); }
+  #result.bad { display:block; background:#fdecea; color:var(--bad); }
+  #result.err { display:block; background:#fff4e0; color:var(--warn); }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  td, th { text-align: left; padding: 6px; border-bottom: 1px solid var(--bd); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Smart Campus — Room 101 Availability</h1>
+  <p>Fictional demo data. Checking never changes existing bookings.</p>
+
+  <form id="f" class="card" novalidate>
+    <label for="start">Start time</label>
+    <input id="start" type="datetime-local">
+    <label for="dur">Duration (minutes, 1–120)</label>
+    <input id="dur" type="number" inputmode="numeric" step="1">
+    <div class="row"><input id="blocked" type="checkbox"><label for="blocked" style="margin:0">Room is blocked</label></div>
+    <button type="submit">Check availability</button>
+    <div id="result" role="status" aria-live="polite"></div>
+  </form>
+
+  <section class="card">
+    <h2 style="font-size:1rem;margin-top:0">Existing bookings (fictional)</h2>
+    <table><thead><tr><th>ID</th><th>Start</th><th>End</th></tr></thead><tbody id="bk"></tbody></table>
+  </section>
+</main>
+
+<script src="engine.js"></script>
+<script>
+  // UI layer only: reads inputs, calls the engine, renders text via textContent (no innerHTML => no XSS sink).
+  const $ = (id) => document.getElementById(id);
+  const bk = $('bk');
+  RoomEngine.BOOKINGS.forEach((b) => {
+    const tr = document.createElement('tr');
+    [b.id, b.start.replace('T', ' '), b.end.replace('T', ' ')].forEach((t) => {
+      const td = document.createElement('td'); td.textContent = t; tr.appendChild(td);
+    });
+    bk.appendChild(tr);
+  });
+
+  $('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = RoomEngine.checkAvailability(
+      { start: $('start').value, durationMin: $('dur').value === '' ? '' : Number($('dur').value), blocked: $('blocked').checked },
+      RoomEngine.BOOKINGS,
+      new Date()
+    );
+    const out = $('result');
+    out.className = !r.valid ? 'err' : r.available ? 'ok' : 'bad';
+    out.textContent = r.message;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+PASS  T1  valid free interval -> Available  (observed: Available, OK)
+PASS  T2  overlap with booking -> Unavailable  (observed: Unavailable, OVERLAP)
+PASS  T3  blocked room -> Unavailable  (observed: Unavailable, BLOCKED)
+PASS  T4  duration = 0 -> validation error  (observed: Unavailable, DURATION_RANGE)
+PASS  T5  duration = 121 -> validation error  (observed: Unavailable, DURATION_RANGE)
+PASS  T6  past start -> validation error  (observed: Unavailable, PAST_START)
+PASS  T7  adjacent interval -> Available  (observed: Available, OK)
+PASS  T8  booking data unchanged after checks
+PASS  E1  empty start  (observed: INVALID_START)
+PASS  E2  non-numeric duration  (observed: INVALID_DURATION)
+PASS  E3  duration = 120 allowed  (observed: OK)
+PASS  E4  ends exactly at booking start  (observed: OK)
+
+Acceptance tests: 8 / 8
