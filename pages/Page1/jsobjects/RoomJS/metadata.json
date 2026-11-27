@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "6b0964dbfb2db5363e57cef2_5d6fa754-27d3-4569-ad3f-583cd4e81bc5",
+  "id": "Page1_RoomJS",
+  "unpublishedCollection": {
+    "name": "RoomJS",
+    "pageId": "Page1",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "bookings",
+        "value": "[{\n  id: \"B1\",\n  start: \"2030-01-15T10:00\",\n  end: \"2030-01-15T11:00\"\n}, {\n  id: \"B2\",\n  start: \"2030-01-15T13:00\",\n  end: \"2030-01-15T14:30\"\n}, {\n  id: \"B3\",\n  start: \"2030-01-16T09:00\",\n  end: \"2030-01-16T10:00\"\n}]"
+      }
+    ]
+  }
+}
